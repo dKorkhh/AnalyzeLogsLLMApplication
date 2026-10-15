@@ -1,0 +1,48 @@
+2026-10-14T18:18:58.0530000+00:00 ERROR service=frontend-proxy op=POST calledBy=load-generator msg=0
+2026-10-14T18:18:58.0530000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-14T18:17:27.9170000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:27.9170000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:18.0370000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:18.0370000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:16.9630000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:16.9620000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:16.7790000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:16.7790000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:11.6980000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:11.6980000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:07.8690000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:07.8680000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:02.7070000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:02.7070000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:17:02.6300000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:17:02.6290000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:16:48.4290000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:48.4290000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:16:48.2640000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:48.2640000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:16:47.9520000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:47.9510000+00:00 ERROR service=frontend-proxy op=GET calledBy=load-generator msg=500
+2026-10-14T18:16:45.1850000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:45.1850000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:16:44.1300000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:44.1300000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:09:57.1380000+00:00 ERROR service=frontend-proxy op=POST calledBy=load-generator msg=0
+2026-10-14T18:09:57.1380000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-14T18:16:40.1370000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:40.1370000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:16:36.2060000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:36.2060000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:16:35.1530000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:35.1520000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:15:50.4110000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:15:50.4100000+00:00 ERROR service=frontend-proxy op=GET calledBy=frontend-web msg=500
+2026-10-14T18:09:42.8770000+00:00 ERROR service=frontend-proxy op=GET calledBy= msg=0
+2026-10-14T18:09:42.8770000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-14T18:16:39.1310000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:39.1310000+00:00 ERROR service=frontend-proxy op=GET calledBy=load-generator msg=500
+2026-10-14T18:16:39.4260000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:39.4250000+00:00 ERROR service=frontend-proxy op=POST calledBy=load-generator msg=500
+2026-10-14T18:16:02.2140000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:02.2140000+00:00 ERROR service=frontend-proxy op=GET calledBy=load-generator msg=500
+2026-10-14T18:16:02.2630000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-14T18:16:02.2630000+00:00 ERROR service=frontend-proxy op=POST calledBy=load-generator msg=500

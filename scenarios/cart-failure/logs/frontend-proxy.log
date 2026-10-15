@@ -1,0 +1,22 @@
+2026-10-13T20:46:18.7570000+00:00 ERROR service=frontend-proxy op=GET calledBy= msg=0
+2026-10-13T20:46:18.7580000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-13T20:46:18.9800000+00:00 ERROR service=frontend-proxy op=GET calledBy= msg=0
+2026-10-13T20:46:18.9800000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-13T20:46:18.6700000+00:00 ERROR service=frontend-proxy op=GET calledBy= msg=0
+2026-10-13T20:46:18.6710000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-13T20:46:24.4460000+00:00 ERROR service=frontend-proxy op=POST calledBy=load-generator msg=0
+2026-10-13T20:46:24.4460000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=0
+2026-10-13T20:51:34.6970000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:34.6970000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500
+2026-10-13T20:51:34.5400000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:34.5390000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500
+2026-10-13T20:51:34.3720000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:34.3720000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500
+2026-10-13T20:51:33.4190000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:33.4190000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500
+2026-10-13T20:51:33.5850000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:33.5840000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500
+2026-10-13T20:51:32.9030000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:32.9030000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500
+2026-10-13T20:51:31.4060000+00:00 ERROR service=frontend-proxy op=router frontend egress calledBy=frontend-proxy msg=500
+2026-10-13T20:51:31.4050000+00:00 ERROR service=frontend-proxy op=DELETE calledBy=frontend-web msg=500

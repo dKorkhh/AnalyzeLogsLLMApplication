@@ -1,0 +1,84 @@
+2026-10-14T18:17:27.9500000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:27.9270000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:27.9250000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:27.9230000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:18.0590000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:18.0390000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:18.0380000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:18.0370000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:16.9700000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:16.9920000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:16.9720000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:16.9700000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:16.7810000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:16.8050000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:16.7820000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:16.7820000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:11.7300000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:11.7070000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:11.7020000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:11.7020000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:07.9120000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:07.8730000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:07.8710000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:07.8700000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:02.7240000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:02.7130000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:02.7120000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:02.7570000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:17:02.6400000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:17:02.6390000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:17:02.6390000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:17:02.6630000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:48.4700000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:48.4330000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:48.4310000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:48.4300000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:48.3030000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:48.2740000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:48.2700000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:48.2650000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:47.9720000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:47.9540000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:47.9530000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:47.9520000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:45.1980000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:45.1870000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:45.1860000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:45.1860000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:44.1490000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:44.1330000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:44.1320000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:44.1310000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:40.1690000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:40.1410000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:40.1390000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:40.1380000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:36.2230000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:36.2080000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:36.2070000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:36.2070000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:16:35.1730000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:35.1570000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:35.1550000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:35.1540000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:15:50.4270000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:15:50.4110000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend-proxy msg=500
+2026-10-14T18:15:50.4130000+00:00 ERROR service=frontend op=executing api route (pages) /api/recommendations calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:15:50.4120000+00:00 ERROR service=frontend op=GET /api/recommendations calledBy=frontend msg=500
+2026-10-14T18:16:39.1340000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:39.1340000+00:00 ERROR service=frontend op=executing api route (pages) /api/products/[productId]/index calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:39.1320000+00:00 ERROR service=frontend op=GET /api/products/[productId]/index calledBy=frontend msg=500
+2026-10-14T18:16:39.1320000+00:00 ERROR service=frontend op=GET /api/products/[productId]/index calledBy=frontend-proxy msg=500
+2026-10-14T18:16:39.4380000+00:00 ERROR service=frontend op=oteldemo.CheckoutService/PlaceOrder calledBy=frontend msg=13
+2026-10-14T18:16:39.4370000+00:00 ERROR service=frontend op=executing api route (pages) /api/checkout calledBy=frontend msg=500 | exception; 13 INTERNAL: failed to prepare order: failed to get product #"OLJCESPC7Z"
+2026-10-14T18:16:39.4290000+00:00 ERROR service=frontend op=POST /api/checkout calledBy=frontend msg=500
+2026-10-14T18:16:39.4280000+00:00 ERROR service=frontend op=POST /api/checkout calledBy=frontend-proxy msg=500
+2026-10-14T18:16:02.2180000+00:00 ERROR service=frontend op=oteldemo.ProductCatalogService/GetProduct calledBy=frontend msg=13
+2026-10-14T18:16:02.2760000+00:00 ERROR service=frontend op=oteldemo.CheckoutService/PlaceOrder calledBy=frontend msg=13
+2026-10-14T18:16:02.2170000+00:00 ERROR service=frontend op=executing api route (pages) /api/products/[productId]/index calledBy=frontend msg=500 | exception; 13 INTERNAL: Error: Product Catalog Fail Feature Flag Enabled
+2026-10-14T18:16:02.2160000+00:00 ERROR service=frontend op=GET /api/products/[productId]/index calledBy=frontend msg=500
+2026-10-14T18:16:02.2740000+00:00 ERROR service=frontend op=executing api route (pages) /api/checkout calledBy=frontend msg=500 | exception; 13 INTERNAL: failed to prepare order: failed to get product #"OLJCESPC7Z"
+2026-10-14T18:16:02.2720000+00:00 ERROR service=frontend op=POST /api/checkout calledBy=frontend msg=500
+2026-10-14T18:16:02.2150000+00:00 ERROR service=frontend op=GET /api/products/[productId]/index calledBy=frontend-proxy msg=500
+2026-10-14T18:16:02.2710000+00:00 ERROR service=frontend op=POST /api/checkout calledBy=frontend-proxy msg=500

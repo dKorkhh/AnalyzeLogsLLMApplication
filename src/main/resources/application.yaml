@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: AnalyzeLogs
+
+server:
+  port: 8081
+
+agent:
+  api-key: ""
+  base-url: "https://api.groq.com/openai/v1"
+  model: openai/gpt-oss-120b
+  max-completion-tokens: 1500
+  temperature: 0.2
+  reasoning-effort: low
+  max-log-lines-per-service: 40
+  price-per-mtok-input: 0.0
+  price-per-mtok-output: 0.0
+  max-patterns-per-service: 8
+  max-prompt-chars: 12000
+scenarios:
+  dir: ./scenarios

@@ -1,0 +1,16 @@
+2026-10-14T18:17:27.8760000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:18.0270000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:16.9250000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:16.7670000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:11.6810000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:07.8480000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:02.6870000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:17:02.6080000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:48.4030000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:48.2340000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:45.1770000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:44.1110000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:40.0730000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:36.1970000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:16:35.1290000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-14T18:15:50.3940000+00:00 ERROR service=frontend-web op=GET calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
