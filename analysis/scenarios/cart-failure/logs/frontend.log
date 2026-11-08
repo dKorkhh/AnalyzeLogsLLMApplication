@@ -1,0 +1,42 @@
+2026-10-13T20:51:34.7010000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:34.7010000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:34.6990000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:34.6980000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500
+2026-10-13T20:51:34.5500000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:34.5480000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:34.5450000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:34.5420000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500
+2026-10-13T20:51:34.3820000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:34.3820000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:34.3790000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:34.3780000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500
+2026-10-13T20:51:33.4210000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:33.4210000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:33.4200000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:33.4190000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500
+2026-10-13T20:51:33.5880000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:33.5870000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:33.5850000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:33.5850000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500
+2026-10-13T20:51:32.9070000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:32.9060000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:32.9040000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:32.9030000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500
+2026-10-13T20:51:31.4130000+00:00 ERROR service=frontend op=oteldemo.CartService/EmptyCart calledBy=frontend msg=9
+2026-10-13T20:51:31.4090000+00:00 ERROR service=frontend op=executing api route (pages) /api/cart calledBy=frontend msg=500 | exception; 9 FAILED_PRECONDITION: Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:51:31.4070000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend msg=500
+2026-10-13T20:51:31.4060000+00:00 ERROR service=frontend op=DELETE /api/cart calledBy=frontend-proxy msg=500

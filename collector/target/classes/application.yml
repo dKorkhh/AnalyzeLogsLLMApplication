@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: collector
+
+server:
+  port: 8081
+  tomcat:
+    relaxed-query-chars: "\\,"
+
+jaeger:
+  base-url: http://localhost:8080/jaeger/ui/api
+  search-depth: 100
+  excluded-services:
+    - jaeger
+    - load-generator
+    - jaeger-all-in-one

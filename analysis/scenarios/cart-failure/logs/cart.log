@@ -1,0 +1,40 @@
+2026-10-13T20:51:58.0680000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=checkout msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:34.7040000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:34.5540000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:34.3850000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:33.4230000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:33.5900000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:32.9100000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation
+2026-10-13T20:51:31.4190000+00:00 ERROR service=cart op=POST /oteldemo.CartService/EmptyCart calledBy=frontend msg=Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183") | 200 | Empty cart; exception; Status(StatusCode="FailedPrecondition", Detail="Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183"); feature_flag.evaluation

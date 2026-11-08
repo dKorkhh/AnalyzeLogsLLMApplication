@@ -1,0 +1,7 @@
+2026-10-13T20:51:34.6930000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-13T20:51:34.5290000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-13T20:51:34.3640000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-13T20:51:33.4160000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-13T20:51:33.5820000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-13T20:51:32.9000000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart
+2026-10-13T20:51:31.4020000+00:00 ERROR service=frontend-web op=DELETE calledBy= msg=500 | connectEnd; connectStart; domainLookupEnd; domainLookupStart; fetchStart; requestStart; responseEnd; responseStart

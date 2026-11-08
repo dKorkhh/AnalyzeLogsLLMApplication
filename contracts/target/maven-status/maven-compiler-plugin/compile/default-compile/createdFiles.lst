@@ -1,0 +1,5 @@
+org\example\contracts\model\ErrorEvent$ErrorEventBuilder.class
+org\example\contracts\model\Incident$IncidentBuilder.class
+org\example\contracts\model\IncidentStatus.class
+org\example\contracts\model\ErrorEvent.class
+org\example\contracts\model\Incident.class

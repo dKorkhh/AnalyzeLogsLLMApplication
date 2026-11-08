@@ -1,0 +1,10 @@
+2026-10-13T20:52:27.2150000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=context deadline exceeded
+2026-10-13T20:51:58.0670000+00:00 ERROR service=checkout op=oteldemo.CartService/EmptyCart calledBy=checkout msg=Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis
+   at cart.cartstore.ValkeyCartStore.EnsureRedisConnected() in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 99
+   at cart.cartstore.ValkeyCartStore.EmptyCartAsync(String userId) in /usr/src/app/src/cartstore/ValkeyCartStore.cs:line 183
+2026-10-13T20:50:30.7640000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=context deadline exceeded
+2026-10-13T20:46:26.3260000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=context deadline exceeded
+2026-10-13T20:46:12.6980000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=EOF
+2026-10-13T20:45:47.3450000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=context deadline exceeded
+2026-10-13T20:45:47.3420000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=context deadline exceeded
+2026-10-13T20:45:33.0430000+00:00 ERROR service=checkout op=POST calledBy=checkout msg=context deadline exceeded

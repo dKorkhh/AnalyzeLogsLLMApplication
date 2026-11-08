@@ -1,0 +1,4 @@
+frontend -> product-catalog, cart, checkout, currency, recommendation, ad
+checkout -> cart, product-catalog, currency, payment, shipping, email
+frontend-proxy -> frontend
+recommendation -> product-catalog
