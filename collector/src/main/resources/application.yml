@@ -8,7 +8,7 @@ server:
     relaxed-query-chars: "\\,"
 
 jaeger:
-  base-url: http://localhost:8080/jaeger/ui/api
+  base-url: http://localhost:8080/jaeger/ui/api/v3
   search-depth: 100
   excluded-services:
     - jaeger

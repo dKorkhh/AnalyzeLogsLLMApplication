@@ -1,0 +1,15 @@
+### Fetch all non-excluded services from Jaeger
+GET http://localhost:8081/api/traces/services
+Accept: application/json
+
+### Fetch traces across all services (defaults to last 1 hour)
+GET http://localhost:8081/api/traces
+Accept: application/json
+
+### Fetch traces for a specific service (defaults to last 1 hour)
+GET http://localhost:8081/api/traces?service=frontend
+Accept: application/json
+
+### Fetch traces for a specific service and explicit ISO-8601 time window
+GET http://localhost:8081/api/traces?service=frontend&from=2026-12-03T18:00:00Z&to=2026-12-03T20:00:00Z
+Accept: application/json
