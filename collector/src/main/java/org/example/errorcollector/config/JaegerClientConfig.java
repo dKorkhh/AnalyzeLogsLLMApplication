@@ -11,8 +11,11 @@ public class JaegerClientConfig {
 
     @Bean
     public RestClient jaegerRestClient(JaegerProperties jaegerProperties) {
+        String normalizedBaseUrl = jaegerProperties.baseUrl()
+                .replaceAll("/+$", "")
+                .replaceAll("/v3$", "");
         return RestClient.builder()
-                .baseUrl(jaegerProperties.baseUrl())
+                .baseUrl(normalizedBaseUrl)
                 .build();
     }
 }

@@ -11,5 +11,5 @@ GET http://localhost:8081/api/traces?service=frontend
 Accept: application/json
 
 ### Fetch traces for a specific service and explicit ISO-8601 time window
-GET http://localhost:8081/api/traces?service=frontend&from=2026-12-03T18:00:00Z&to=2026-12-03T20:00:00Z
+GET http://localhost:8081/api/traces?service=frontend&from=2026-12-03T19:00:00Z&to=2026-12-03T20:00:00Z
 Accept: application/json

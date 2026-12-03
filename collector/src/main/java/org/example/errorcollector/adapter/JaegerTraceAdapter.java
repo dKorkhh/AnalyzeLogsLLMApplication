@@ -14,9 +14,12 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Slf4j
 @Component
@@ -33,7 +36,7 @@ public class JaegerTraceAdapter implements TraceAdapter {
         String rawJson;
         try {
             rawJson = jaegerRestClient.get()
-                    .uri("/services")
+                    .uri("/v3/services")
                     .retrieve()
                     .body(String.class);
         } catch (RestClientException ex) {
@@ -44,14 +47,17 @@ public class JaegerTraceAdapter implements TraceAdapter {
             return List.of();
         }
 
-        JsonNode dataNode = objectMapper.readTree(rawJson).path("data");
-        if (!dataNode.isArray()) {
+        JsonNode rootNode = objectMapper.readTree(rawJson);
+        JsonNode servicesNode = rootNode.isArray() ? rootNode : rootNode.path("services");
+        if (!servicesNode.isArray()) {
             return List.of();
         }
 
-        List<String> excluded = jaegerProperties.excludedServices();
+        List<String> excluded = jaegerProperties.excludedServices() != null
+                ? jaegerProperties.excludedServices()
+                : List.of();
         List<String> services = new ArrayList<>();
-        for (JsonNode serviceNode : dataNode) {
+        for (JsonNode serviceNode : servicesNode) {
             String serviceName = serviceNode.asString();
             if (!excluded.contains(serviceName)) {
                 services.add(serviceName);
@@ -69,44 +75,91 @@ public class JaegerTraceAdapter implements TraceAdapter {
             throw new IllegalArgumentException("Time window bounds (from, to) must not be null");
         }
 
-        long startMicros = toEpochMicros(from);
-        long endMicros = toEpochMicros(to);
-
-        String rawJson;
-        try {
-            rawJson = jaegerRestClient.get()
-                    .uri(uriBuilder -> uriBuilder
-                            .path("/traces")
-                            .queryParam("service", service)
-                            .queryParam("start", startMicros)
-                            .queryParam("end", endMicros)
-                            .queryParam("limit", jaegerProperties.searchDepth())
-                            .build())
-                    .retrieve()
-                    .body(String.class);
-        } catch (RestClientException ex) {
-            throw new JaegerConnectionException("Failed to fetch traces from Jaeger for service: " + service, ex);
-        }
-
-        log.debug("Fetched traces payload from Jaeger for service '{}'", service);
-        return jaegerTraceParser.parse(rawJson);
+        Set<String> traceIds = fetchTraceIds(service, from, to);
+        return fetchTracesByIds(traceIds);
     }
 
     @Override
     public List<ErrorEvent> fetchAllTraces(Instant from, Instant to) {
+        if (from == null || to == null) {
+            throw new IllegalArgumentException("Time window bounds (from, to) must not be null");
+        }
+
         List<String> services = fetchServices();
-        Map<String, ErrorEvent> uniqueEvents = new LinkedHashMap<>();
+        Set<String> uniqueTraceIds = new LinkedHashSet<>();
 
         for (String service : services) {
-            for (ErrorEvent event : fetchTraces(service, from, to)) {
+            uniqueTraceIds.addAll(fetchTraceIds(service, from, to));
+        }
+
+        return fetchTracesByIds(uniqueTraceIds);
+    }
+
+    private Set<String> fetchTraceIds(String service, Instant from, Instant to) {
+        String rawJson;
+        try {
+            rawJson = jaegerRestClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/v3/trace-summaries")
+                            .queryParam("query.serviceName", "{service}")
+                            .queryParam("query.startTimeMin", "{startTimeMin}")
+                            .queryParam("query.startTimeMax", "{startTimeMax}")
+                            .queryParam("query.searchDepth", "{searchDepth}")
+                            .build(service, from.toString(), to.toString(), jaegerProperties.searchDepth()))
+                    .retrieve()
+                    .body(String.class);
+        } catch (RestClientException ex) {
+            throw new JaegerConnectionException(
+                    "Failed to fetch trace summaries from Jaeger for service: " + service, ex);
+        }
+
+        if (rawJson == null || rawJson.isBlank()) {
+            return Set.of();
+        }
+
+        JsonNode summariesNode = objectMapper.readTree(rawJson).path("summaries");
+        if (!summariesNode.isArray()) {
+            return Set.of();
+        }
+
+        Set<String> traceIds = new LinkedHashSet<>();
+        for (JsonNode summaryNode : summariesNode) {
+            JsonNode traceIdNode = summaryNode.path("traceId");
+            if (!traceIdNode.isMissingNode() && !traceIdNode.isNull()) {
+                String traceId = traceIdNode.asString();
+                if (!traceId.isBlank()) {
+                    traceIds.add(traceId);
+                }
+            }
+        }
+
+        log.debug("Fetched {} trace summaries from Jaeger for service '{}'", traceIds.size(), service);
+        return traceIds;
+    }
+
+    private List<ErrorEvent> fetchTracesByIds(Collection<String> traceIds) {
+        Map<String, ErrorEvent> uniqueEvents = new LinkedHashMap<>();
+        for (String traceId : traceIds) {
+            for (ErrorEvent event : fetchTraceById(traceId)) {
                 uniqueEvents.putIfAbsent(buildDedupKey(event), event);
             }
         }
         return List.copyOf(uniqueEvents.values());
     }
 
-    private long toEpochMicros(Instant instant) {
-        return instant.getEpochSecond() * 1_000_000L + instant.getNano() / 1_000L;
+    private List<ErrorEvent> fetchTraceById(String traceId) {
+        String rawJson;
+        try {
+            rawJson = jaegerRestClient.get()
+                    .uri("/traces/{traceId}", traceId)
+                    .retrieve()
+                    .body(String.class);
+        } catch (RestClientException ex) {
+            throw new JaegerConnectionException("Failed to fetch trace from Jaeger for traceId: " + traceId, ex);
+        }
+
+        log.debug("Fetched trace payload from Jaeger for traceId '{}'", traceId);
+        return jaegerTraceParser.parse(rawJson);
     }
 
     private String buildDedupKey(ErrorEvent event) {

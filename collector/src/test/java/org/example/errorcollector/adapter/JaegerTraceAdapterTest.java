@@ -56,11 +56,9 @@ class JaegerTraceAdapterTest {
     @Test
     void fetchServices_shouldReturnNonExcludedServices() {
         String servicesJson = """
-                {
-                  "data": ["frontend", "cart", "jaeger", "load-generator", "payment", "jaeger-all-in-one"]
-                }
+                ["frontend", "cart", "jaeger", "load-generator", "payment", "jaeger-all-in-one"]
                 """;
-        mockServer.expect(requestTo(BASE_URL + "/services"))
+        mockServer.expect(requestTo(BASE_URL + "/v3/services"))
                 .andExpect(method(HttpMethod.GET))
                 .andRespond(withSuccess(servicesJson, MediaType.APPLICATION_JSON));
 
@@ -72,7 +70,7 @@ class JaegerTraceAdapterTest {
 
     @Test
     void fetchServices_shouldReturnEmptyListWhenBodyIsBlank() {
-        mockServer.expect(requestTo(BASE_URL + "/services"))
+        mockServer.expect(requestTo(BASE_URL + "/v3/services"))
                 .andExpect(method(HttpMethod.GET))
                 .andRespond(withSuccess("", MediaType.APPLICATION_JSON));
 
@@ -84,7 +82,7 @@ class JaegerTraceAdapterTest {
 
     @Test
     void fetchServices_shouldThrowJaegerConnectionExceptionOnServerError() {
-        mockServer.expect(requestTo(BASE_URL + "/services"))
+        mockServer.expect(requestTo(BASE_URL + "/v3/services"))
                 .andExpect(method(HttpMethod.GET))
                 .andRespond(withServerError());
 
@@ -95,30 +93,77 @@ class JaegerTraceAdapterTest {
     }
 
     @Test
-    void fetchTraces_shouldRequestExpectedUrlAndDelegateParsing() {
-        Instant from = Instant.ofEpochSecond(1_700_000_000L, 123_000L);
-        Instant to = Instant.ofEpochSecond(1_700_003_600L, 456_000L);
-        String rawTracesJson = "{\"data\":[{\"traceID\":\"trace-1\"}]}";
-        ErrorEvent expectedEvent = createEvent("trace-1", "span-1");
+    void fetchTraces_shouldFetchSummariesThenFullTracesById() {
+        Instant from = Instant.parse("2026-12-03T18:29:25.393Z");
+        Instant to = Instant.parse("2026-12-03T19:29:25.393Z");
+        String summariesJson = """
+                {
+                  "summaries": [
+                    { "traceId": "trace-1", "rootServiceName": "frontend", "spanCount": 2 },
+                    { "traceId": "trace-2", "rootServiceName": "frontend", "spanCount": 1 }
+                  ]
+                }
+                """;
+        String rawTrace1Json = "{\"data\":[{\"traceID\":\"trace-1\"}]}";
+        String rawTrace2Json = "{\"data\":[{\"traceID\":\"trace-2\"}]}";
+        ErrorEvent event1 = createEvent("trace-1", "span-1");
+        ErrorEvent event2 = createEvent("trace-2", "span-2");
 
-        String expectedUrl = BASE_URL + "/traces?service=frontend&start=1700000000000123&end=1700003600000456&limit=100";
-        mockServer.expect(requestTo(expectedUrl))
+        String expectedSummariesUrl = BASE_URL
+                + "/v3/trace-summaries?query.serviceName=frontend"
+                + "&query.startTimeMin=2026-12-03T18%3A29%3A25.393Z"
+                + "&query.startTimeMax=2026-12-03T19%3A29%3A25.393Z"
+                + "&query.searchDepth=100";
+        mockServer.expect(requestTo(expectedSummariesUrl))
                 .andExpect(method(HttpMethod.GET))
-                .andRespond(withSuccess(rawTracesJson, MediaType.APPLICATION_JSON));
-        when(jaegerTraceParser.parse(rawTracesJson)).thenReturn(List.of(expectedEvent));
+                .andRespond(withSuccess(summariesJson, MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL + "/traces/trace-1"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess(rawTrace1Json, MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL + "/traces/trace-2"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess(rawTrace2Json, MediaType.APPLICATION_JSON));
+
+        when(jaegerTraceParser.parse(rawTrace1Json)).thenReturn(List.of(event1));
+        when(jaegerTraceParser.parse(rawTrace2Json)).thenReturn(List.of(event2));
 
         List<ErrorEvent> events = adapter.fetchTraces("frontend", from, to);
 
         mockServer.verify();
-        verify(jaegerTraceParser).parse(rawTracesJson);
-        assertThat(events).containsExactly(expectedEvent);
+        verify(jaegerTraceParser).parse(rawTrace1Json);
+        verify(jaegerTraceParser).parse(rawTrace2Json);
+        assertThat(events).containsExactly(event1, event2);
     }
 
     @Test
-    void fetchTraces_shouldThrowJaegerConnectionExceptionOnHttpError() {
-        Instant from = Instant.ofEpochSecond(1_700_000_000L);
-        Instant to = Instant.ofEpochSecond(1_700_003_600L);
-        String expectedUrl = BASE_URL + "/traces?service=cart&start=1700000000000000&end=1700003600000000&limit=100";
+    void fetchTraces_shouldReturnEmptyListWhenSummariesAreEmpty() {
+        Instant from = Instant.parse("2026-12-03T18:29:25.393Z");
+        Instant to = Instant.parse("2026-12-03T19:29:25.393Z");
+        String expectedSummariesUrl = BASE_URL
+                + "/v3/trace-summaries?query.serviceName=frontend"
+                + "&query.startTimeMin=2026-12-03T18%3A29%3A25.393Z"
+                + "&query.startTimeMax=2026-12-03T19%3A29%3A25.393Z"
+                + "&query.searchDepth=100";
+
+        mockServer.expect(requestTo(expectedSummariesUrl))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess("{\"summaries\":[]}", MediaType.APPLICATION_JSON));
+
+        List<ErrorEvent> events = adapter.fetchTraces("frontend", from, to);
+
+        mockServer.verify();
+        assertThat(events).isEmpty();
+    }
+
+    @Test
+    void fetchTraces_shouldThrowJaegerConnectionExceptionOnSummariesError() {
+        Instant from = Instant.parse("2026-12-03T18:29:25.393Z");
+        Instant to = Instant.parse("2026-12-03T19:29:25.393Z");
+        String expectedUrl = BASE_URL
+                + "/v3/trace-summaries?query.serviceName=cart"
+                + "&query.startTimeMin=2026-12-03T18%3A29%3A25.393Z"
+                + "&query.startTimeMax=2026-12-03T19%3A29%3A25.393Z"
+                + "&query.searchDepth=100";
 
         mockServer.expect(requestTo(expectedUrl))
                 .andExpect(method(HttpMethod.GET))
@@ -127,6 +172,29 @@ class JaegerTraceAdapterTest {
         assertThatThrownBy(() -> adapter.fetchTraces("cart", from, to))
                 .isInstanceOf(JaegerConnectionException.class)
                 .hasMessageContaining("cart");
+        mockServer.verify();
+    }
+
+    @Test
+    void fetchTraces_shouldThrowJaegerConnectionExceptionOnTraceDetailError() {
+        Instant from = Instant.parse("2026-12-03T18:29:25.393Z");
+        Instant to = Instant.parse("2026-12-03T19:29:25.393Z");
+        String expectedUrl = BASE_URL
+                + "/v3/trace-summaries?query.serviceName=cart"
+                + "&query.startTimeMin=2026-12-03T18%3A29%3A25.393Z"
+                + "&query.startTimeMax=2026-12-03T19%3A29%3A25.393Z"
+                + "&query.searchDepth=100";
+
+        mockServer.expect(requestTo(expectedUrl))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess("{\"summaries\":[{\"traceId\":\"trace-err\"}]}", MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL + "/traces/trace-err"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withServerError());
+
+        assertThatThrownBy(() -> adapter.fetchTraces("cart", from, to))
+                .isInstanceOf(JaegerConnectionException.class)
+                .hasMessageContaining("trace-err");
         mockServer.verify();
     }
 
@@ -140,29 +208,56 @@ class JaegerTraceAdapterTest {
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> adapter.fetchTraces("frontend", now, null))
                 .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> adapter.fetchAllTraces(null, now))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> adapter.fetchAllTraces(now, null))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    void fetchAllTraces_shouldFetchAllNonExcludedServicesAndDeduplicateSpans() {
-        Instant from = Instant.ofEpochSecond(1_700_000_000L);
-        Instant to = Instant.ofEpochSecond(1_700_003_600L);
+    void fetchAllTraces_shouldDeduplicateTraceIdsAcrossServicesBeforeFetchingFullTraces() {
+        Instant from = Instant.parse("2026-12-03T18:29:25.393Z");
+        Instant to = Instant.parse("2026-12-03T19:29:25.393Z");
 
-        mockServer.expect(requestTo(BASE_URL + "/services"))
+        mockServer.expect(requestTo(BASE_URL + "/v3/services"))
                 .andExpect(method(HttpMethod.GET))
-                .andRespond(withSuccess("{\"data\":[\"frontend\",\"cart\",\"jaeger\"]}", MediaType.APPLICATION_JSON));
-        mockServer.expect(requestTo(BASE_URL + "/traces?service=frontend&start=1700000000000000&end=1700003600000000&limit=100"))
+                .andRespond(withSuccess("[\"frontend\",\"cart\",\"jaeger\"]", MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL
+                        + "/v3/trace-summaries?query.serviceName=frontend"
+                        + "&query.startTimeMin=2026-12-03T18%3A29%3A25.393Z"
+                        + "&query.startTimeMax=2026-12-03T19%3A29%3A25.393Z"
+                        + "&query.searchDepth=100"))
                 .andExpect(method(HttpMethod.GET))
-                .andRespond(withSuccess("{\"data\":[\"frontend\"]}", MediaType.APPLICATION_JSON));
-        mockServer.expect(requestTo(BASE_URL + "/traces?service=cart&start=1700000000000000&end=1700003600000000&limit=100"))
+                .andRespond(withSuccess(
+                        "{\"summaries\":[{\"traceId\":\"trace-1\"},{\"traceId\":\"trace-2\"}]}",
+                        MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL
+                        + "/v3/trace-summaries?query.serviceName=cart"
+                        + "&query.startTimeMin=2026-12-03T18%3A29%3A25.393Z"
+                        + "&query.startTimeMax=2026-12-03T19%3A29%3A25.393Z"
+                        + "&query.searchDepth=100"))
                 .andExpect(method(HttpMethod.GET))
-                .andRespond(withSuccess("{\"data\":[\"cart\"]}", MediaType.APPLICATION_JSON));
+                .andRespond(withSuccess(
+                        "{\"summaries\":[{\"traceId\":\"trace-1\"},{\"traceId\":\"trace-3\"}]}",
+                        MediaType.APPLICATION_JSON));
+
+        mockServer.expect(requestTo(BASE_URL + "/traces/trace-1"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess("{\"data\":[\"t1\"]}", MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL + "/traces/trace-2"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess("{\"data\":[\"t2\"]}", MediaType.APPLICATION_JSON));
+        mockServer.expect(requestTo(BASE_URL + "/traces/trace-3"))
+                .andExpect(method(HttpMethod.GET))
+                .andRespond(withSuccess("{\"data\":[\"t3\"]}", MediaType.APPLICATION_JSON));
 
         ErrorEvent sharedEvent = createEvent("trace-1", "span-1");
-        ErrorEvent frontendOnlyEvent = createEvent("trace-1", "span-2");
-        ErrorEvent cartOnlyEvent = createEvent("trace-2", "span-3");
+        ErrorEvent frontendOnlyEvent = createEvent("trace-2", "span-2");
+        ErrorEvent cartOnlyEvent = createEvent("trace-3", "span-3");
 
-        when(jaegerTraceParser.parse("{\"data\":[\"frontend\"]}")).thenReturn(List.of(sharedEvent, frontendOnlyEvent));
-        when(jaegerTraceParser.parse("{\"data\":[\"cart\"]}")).thenReturn(List.of(sharedEvent, cartOnlyEvent));
+        when(jaegerTraceParser.parse("{\"data\":[\"t1\"]}")).thenReturn(List.of(sharedEvent));
+        when(jaegerTraceParser.parse("{\"data\":[\"t2\"]}")).thenReturn(List.of(frontendOnlyEvent));
+        when(jaegerTraceParser.parse("{\"data\":[\"t3\"]}")).thenReturn(List.of(cartOnlyEvent));
 
         List<ErrorEvent> result = adapter.fetchAllTraces(from, to);
 
