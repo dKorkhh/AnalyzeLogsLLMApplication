@@ -3,7 +3,7 @@ GET http://localhost:8081/api/traces/services
 Accept: application/json
 
 ### Fetch traces across all services (defaults to last 1 hour)
-GET http://localhost:8081/api/traces/fetch-all?from=2026-12-05T13:00:00Z&to=2026-12-05T20:00:00Z
+GET http://localhost:8081/api/traces/fetch-all?from=2026-12-05T13:00:00Z&to=2026-12-05T14:00:00Z
 Accept: application/json
 
 ### Fetch traces for a specific service and explicit ISO-8601 time window

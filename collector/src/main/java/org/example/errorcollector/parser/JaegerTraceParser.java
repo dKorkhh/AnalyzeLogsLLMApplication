@@ -17,9 +17,6 @@ public class JaegerTraceParser {
     private final ErrorEventMapper errorEventMapper;
 
     public List<ErrorEvent> parse(String json) {
-        if (json == null || json.isBlank()) {
-            return List.of();
-        }
         JsonNode rootNode = objectMapper.readTree(json);
         return errorEventMapper.toErrorEvents(rootNode);
     }

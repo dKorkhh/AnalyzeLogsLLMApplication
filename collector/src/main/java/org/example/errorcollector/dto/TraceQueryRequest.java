@@ -1,7 +1,5 @@
 package org.example.errorcollector.dto;
 
-
-import jakarta.validation.constraints.NotBlank;
 import lombok.NonNull;
 
 import java.time.Instant;

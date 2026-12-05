@@ -50,7 +50,8 @@ class JaegerTraceAdapterTest {
                 List.of("jaeger", "load-generator", "jaeger-all-in-one")
         );
         ObjectMapper objectMapper = JsonMapper.builder().build();
-        adapter = new JaegerTraceAdapter(builder.build(), properties, jaegerTraceParser, objectMapper);
+        JaegerTraceClient jaegerTraceClient = new JaegerTraceClient(builder.build(), properties);
+        adapter = new JaegerTraceAdapter(jaegerTraceClient, properties, jaegerTraceParser, objectMapper);
     }
 
     @Test
