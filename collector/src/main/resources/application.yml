@@ -1,6 +1,11 @@
 spring:
   application:
     name: collector
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/collector}
+  data:
+    mongodb:
+      auto-index-creation: ${MONGODB_AUTO_INDEX_CREATION:true}
 
 server:
   port: 8081
@@ -14,3 +19,6 @@ jaeger:
     - jaeger
     - load-generator
     - jaeger-all-in-one
+  fetching:
+    enabled: true
+    interval: PT1M
