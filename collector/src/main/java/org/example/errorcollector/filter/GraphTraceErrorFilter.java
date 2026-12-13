@@ -6,14 +6,9 @@ import org.example.errorcollector.dto.ErrorEvent;
 import org.example.errorcollector.filter.TraceGraph.SpanNode;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Slf4j
 @Service
@@ -43,6 +38,24 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
         return List.copyOf(filteredEvents);
     }
 
+    @Override
+    public List<TraceIncident> filterIncidents(List<ErrorEvent> events) {
+        if (events == null || events.isEmpty()) {
+            return List.of();
+        }
+
+        Map<String, List<ErrorEvent>> eventsByTrace = groupByTraceId(events);
+        List<TraceIncident> incidents = new ArrayList<>();
+
+        for (Map.Entry<String, List<ErrorEvent>> entry : eventsByTrace.entrySet()) {
+            incidents.addAll(analyzeTraceIncidents(entry.getKey(), entry.getValue()));
+        }
+
+        log.debug("Filtered {} spans down to {} trace incident(s) across {} traces",
+                events.size(), incidents.size(), eventsByTrace.size());
+        return incidents;
+    }
+
     private Map<String, List<ErrorEvent>> groupByTraceId(List<ErrorEvent> events) {
         Map<String, List<ErrorEvent>> grouped = new LinkedHashMap<>();
         for (ErrorEvent event : events) {
@@ -55,7 +68,22 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
     }
 
     private List<ErrorEvent> analyzeTrace(String traceId, List<ErrorEvent> traceEvents) {
-        // Stage 1 & 2: Build immutable trace DAG with initial span classifications
+        AnalyzedTrace analyzed = buildAnalyzedErrorSubgraph(traceId, traceEvents);
+        if (analyzed == null) {
+            return List.of();
+        }
+        return orderByRootCauseAndCascade(analyzed.graph(), analyzed.errorSubgraph());
+    }
+
+    private List<TraceIncident> analyzeTraceIncidents(String traceId, List<ErrorEvent> traceEvents) {
+        AnalyzedTrace analyzed = buildAnalyzedErrorSubgraph(traceId, traceEvents);
+        if (analyzed == null) {
+            return List.of();
+        }
+        return buildIncidents(traceId, analyzed.graph(), analyzed.errorSubgraph());
+    }
+
+    private AnalyzedTrace buildAnalyzedErrorSubgraph(String traceId, List<ErrorEvent> traceEvents) {
         TraceGraph graph = traceGraphBuilder.build(traceId, traceEvents);
 
         Map<String, SpanClassification> classifications = new LinkedHashMap<>();
@@ -63,20 +91,15 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
             classifications.put(node.spanId(), node.classification());
         }
 
-        // Stage 3: Detect structural retries among sibling spans
         detectAndMarkGraphRetries(graph, classifications);
 
-        // Stage 4a: Propagate unrecovered transport/gateway noise upward to generic wrapper spans
         propagateTransportNoise(graph, classifications);
 
-        // Stage 4b: Prune non-error/noise nodes and contract edges while preserving all cascade errors
         ErrorSubgraph errorSubgraph = buildErrorSubgraph(graph, classifications);
         if (errorSubgraph.errorSpanIds().isEmpty()) {
-            return List.of();
+            return null;
         }
-
-        // Stage 5: Identify root cause(s) via error leaves and order each trace root-cause-first
-        return orderByRootCauseAndCascade(graph, errorSubgraph);
+        return new AnalyzedTrace(graph, errorSubgraph);
     }
 
     private void detectAndMarkGraphRetries(TraceGraph graph, Map<String, SpanClassification> classifications) {
@@ -152,7 +175,6 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
             }
         }
 
-        // Case A: Recovered transient retry — earlier failed attempts before a successful retry are noise
         if (lastSuccessIndex > 0) {
             for (int i = 0; i < lastSuccessIndex; i++) {
                 SpanNode attempt = chain.get(i);
@@ -162,7 +184,6 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
             }
         }
 
-        // Case B: Consecutive unrecovered failed retries — deduplicate earlier repeated error attempts
         List<SpanNode> trailingErrors = new ArrayList<>();
         for (int i = lastSuccessIndex + 1; i < chain.size(); i++) {
             SpanNode attempt = chain.get(i);
@@ -244,7 +265,6 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
         Map<String, String> errorParentById = new HashMap<>();
         Map<String, List<String>> errorChildrenById = new HashMap<>();
 
-        // Edge contraction: reconnect each kept error node to its nearest kept error ancestor
         for (String spanId : errorSpanIds) {
             String ancestorId = graph.nodesById().get(spanId).parentSpanId();
             while (ancestorId != null && !classifications.get(ancestorId).isError()) {
@@ -260,24 +280,7 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
     }
 
     private List<ErrorEvent> orderByRootCauseAndCascade(TraceGraph graph, ErrorSubgraph errorSubgraph) {
-        List<SpanNode> errorLeaves = new ArrayList<>();
-        Map<String, Integer> scoresById = new HashMap<>();
-
-        for (String spanId : errorSubgraph.errorSpanIds()) {
-            if (errorSubgraph.errorChildrenById().getOrDefault(spanId, List.of()).isEmpty()) {
-                SpanNode leaf = graph.nodesById().get(spanId);
-                scoresById.put(spanId, computeRootCauseScore(leaf));
-                errorLeaves.add(leaf);
-            }
-        }
-
-        Comparator<SpanNode> rootCausePriority = Comparator
-                .comparingInt((SpanNode node) -> scoresById.getOrDefault(node.spanId(), 0)).reversed()
-                .thenComparing(Comparator.comparingInt(SpanNode::depth).reversed())
-                .thenComparingLong(node -> node.event().span().startTime())
-                .thenComparing(SpanNode::spanId);
-
-        errorLeaves.sort(rootCausePriority);
+        List<SpanNode> errorLeaves = findPrioritizedErrorLeaves(graph, errorSubgraph);
 
         List<ErrorEvent> ordered = new ArrayList<>(errorSubgraph.errorSpanIds().size());
         Set<String> visited = new HashSet<>();
@@ -304,6 +307,50 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
         return ordered;
     }
 
+    private List<TraceIncident> buildIncidents(String traceId, TraceGraph graph, ErrorSubgraph errorSubgraph) {
+        return findPrioritizedErrorLeaves(graph, errorSubgraph).stream()
+                .map(leaf -> new TraceIncident(
+                        traceId,
+                        leaf.event(),
+                        collectCascade(leaf, graph, errorSubgraph)))
+                .toList();
+    }
+
+    private static List<ErrorEvent> collectCascade(SpanNode leaf, TraceGraph graph, ErrorSubgraph errorSubgraph) {
+        Map<String, String> parentById = errorSubgraph.errorParentById();
+        Set<String> seenInPath = new HashSet<>();
+        seenInPath.add(leaf.spanId());
+
+        return Stream.iterate(parentById.get(leaf.spanId()), Objects::nonNull, parentById::get)
+                .takeWhile(seenInPath::add)
+                .map(graph.nodesById()::get)
+                .filter(Objects::nonNull)
+                .map(SpanNode::event)
+                .toList();
+    }
+
+    private List<SpanNode> findPrioritizedErrorLeaves(TraceGraph graph, ErrorSubgraph errorSubgraph) {
+        Map<String, List<String>> childrenById = errorSubgraph.errorChildrenById();
+
+        List<SpanNode> errorLeaves = errorSubgraph.errorSpanIds().stream()
+                .filter(spanId -> childrenById.getOrDefault(spanId, List.of()).isEmpty())
+                .map(graph.nodesById()::get)
+                .toList();
+
+        Map<String, Integer> scoresById = errorLeaves.stream()
+                .collect(Collectors.toMap(SpanNode::spanId, this::computeRootCauseScore));
+
+        Comparator<SpanNode> rootCausePriority = Comparator
+                .comparingInt((SpanNode node) -> scoresById.getOrDefault(node.spanId(), 0)).reversed()
+                .thenComparing(Comparator.comparingInt(SpanNode::depth).reversed())
+                .thenComparingLong(node -> node.event().span().startTime())
+                .thenComparing(SpanNode::spanId);
+
+        return errorLeaves.stream()
+                .sorted(rootCausePriority)
+                .toList();
+    }
+
     private int computeRootCauseScore(SpanNode node) {
         ErrorEvent.Span span = node.event().span();
         int score = node.depth() * 3;
@@ -320,6 +367,9 @@ public class GraphTraceErrorFilter implements TraceErrorFilter {
             score += 10;
         }
         return score;
+    }
+
+    private record AnalyzedTrace(TraceGraph graph, ErrorSubgraph errorSubgraph) {
     }
 
     private record SubtreeNoiseSummary(boolean hasError, boolean hasTimeoutNoise, boolean hasGatewayNoise) {

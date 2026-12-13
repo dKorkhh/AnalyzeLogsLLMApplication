@@ -211,6 +211,55 @@ class GraphTraceErrorFilterTest {
                 .isEqualTo("oteldemo.ProductCatalogService/GetProduct");
     }
 
+    @Test
+    void filterIncidents_shouldReturnSeparateIncidentsForIndependentRootCausesWithOwnCascades() {
+        ErrorEvent gateway500 = event("t-multi", "gw", null, "POST /checkout", "p1", 1000, 900,
+                List.of(tag("span.kind", "server"), tag("http.status_code", 500L), tag("error", true)), List.of());
+        ErrorEvent paymentRoot = event("t-multi", "pay", "gw", "PaymentService/Charge", "p2", 1100, 200,
+                List.of(tag("span.kind", "server"), tag("rpc.grpc.status_code", 2L), tag("error", true)),
+                List.of(exceptionLog("PaymentException", "Invalid token")));
+        ErrorEvent emailRoot = event("t-multi", "email", "gw", "EmailService/Send", "p3", 1400, 100,
+                List.of(tag("span.kind", "server"), tag("http.status_code", 500L), tag("error", true)),
+                List.of(exceptionLog("SmtpException", "SMTP rejected")));
+
+        List<TraceIncident> incidents = filter.filterIncidents(List.of(gateway500, paymentRoot, emailRoot));
+
+        assertThat(incidents).hasSize(2);
+        assertThat(incidents).extracting(i -> i.rootCause().span().spanID())
+                .containsExactly("pay", "email");
+        assertThat(incidents.get(0).cascade()).extracting(e -> e.span().spanID())
+                .containsExactly("gw");
+        assertThat(incidents.get(1).cascade()).extracting(e -> e.span().spanID())
+                .containsExactly("gw");
+    }
+
+    @Test
+    void filterIncidents_shouldExtractIncidentsFromRealJaegerTracesJson() throws Exception {
+        JaegerTraceParser parser = new JaegerTraceParser(
+                JsonMapper.builder().build(),
+                Mappers.getMapper(ErrorEventMapper.class)
+        );
+        String json = Files.readString(Path.of("jaeger-traces.json"));
+        List<ErrorEvent> allEvents = parser.parse(json);
+
+        List<TraceIncident> incidents = filter.filterIncidents(allEvents);
+
+        assertThat(incidents).hasSize(2);
+        TraceIncident paymentIncident = incidents.stream()
+                .filter(i -> "85fc22e8fc455c2ec441e3453f4e4d07".equals(i.traceId()))
+                .findFirst()
+                .orElseThrow();
+        assertThat(paymentIncident.rootCause().span().spanID()).isEqualTo("da8e23bd3c03cff9");
+        assertThat(paymentIncident.cascade()).hasSize(7);
+
+        TraceIncident catalogIncident = incidents.stream()
+                .filter(i -> "7c838c73af8dc990438392c1c5a8b932".equals(i.traceId()))
+                .findFirst()
+                .orElseThrow();
+        assertThat(catalogIncident.rootCause().span().spanID()).isEqualTo("404b681a3000c812");
+        assertThat(catalogIncident.cascade()).hasSize(5);
+    }
+
     private ErrorEvent event(String traceId, String spanId, String parentSpanId,
                              String operationName, String processId,
                              long startTime, long duration,

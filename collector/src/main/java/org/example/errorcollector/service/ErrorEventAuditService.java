@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.errorcollector.dto.ErrorEvent;
 import org.example.errorcollector.mapper.ErrorEventAuditMapper;
+import org.example.errorcollector.model.AuditStatus;
 import org.example.errorcollector.model.ErrorEventEntity;
 import org.example.errorcollector.repository.ErrorEventRepository;
 import org.springframework.stereotype.Service;
@@ -74,6 +75,14 @@ public class ErrorEventAuditService {
         log.info("Saved {} error event audit record(s) to MongoDB (skipped {} duplicate(s))",
                 saved.size(), skippedDuplicates);
         return saved;
+    }
+
+    public void updateStatus(List<ErrorEventEntity> entities, AuditStatus status) {
+        if (entities == null || entities.isEmpty() || status == null) {
+            return;
+        }
+        entities.forEach(entity -> entity.setStatus(status));
+        errorEventRepository.saveAll(entities);
     }
 
     private String buildKey(String traceId, String spanId) {

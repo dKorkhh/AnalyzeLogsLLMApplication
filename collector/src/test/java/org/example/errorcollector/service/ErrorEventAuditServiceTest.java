@@ -101,6 +101,33 @@ class ErrorEventAuditServiceTest {
         verifyNoInteractions(errorEventAuditMapper);
     }
 
+    @Test
+    void updateStatus_shouldSetStatusAndPersistEntities() {
+        ErrorEventEntity entity1 = ErrorEventEntity.builder()
+                .id("db-1")
+                .status(AuditStatus.COLLECTED)
+                .build();
+        ErrorEventEntity entity2 = ErrorEventEntity.builder()
+                .id("db-2")
+                .status(AuditStatus.COLLECTED)
+                .build();
+
+        auditService.updateStatus(List.of(entity1, entity2), AuditStatus.PUBLISHED);
+
+        assertThat(entity1.getStatus()).isEqualTo(AuditStatus.PUBLISHED);
+        assertThat(entity2.getStatus()).isEqualTo(AuditStatus.PUBLISHED);
+        verify(errorEventRepository).saveAll(List.of(entity1, entity2));
+    }
+
+    @Test
+    void updateStatus_whenEmptyOrNullStatus_shouldDoNothing() {
+        auditService.updateStatus(List.of(), AuditStatus.PUBLISHED);
+        auditService.updateStatus(null, AuditStatus.PUBLISHED);
+        auditService.updateStatus(List.of(ErrorEventEntity.builder().build()), null);
+
+        verifyNoInteractions(errorEventRepository);
+    }
+
     private ErrorEvent createEvent(String traceId, String spanId) {
         ErrorEvent.Span span = new ErrorEvent.Span(
                 spanId, "GET /api/cart", "p1", 1_796_290_995_000_000L, 50L, List.of(), List.of(), List.of()

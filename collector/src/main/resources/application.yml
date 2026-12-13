@@ -6,6 +6,13 @@ spring:
   data:
     mongodb:
       auto-index-creation: ${MONGODB_AUTO_INDEX_CREATION:true}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
 
 server:
   port: 8081
@@ -22,3 +29,9 @@ jaeger:
   fetching:
     enabled: true
     interval: PT1M
+
+kafka:
+  incidents:
+    enabled: ${KAFKA_INCIDENTS_ENABLED:true}
+    topic: ${KAFKA_INCIDENTS_TOPIC:error-incidents}
+    send-timeout: PT10S
